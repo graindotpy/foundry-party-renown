@@ -1,11 +1,14 @@
 {
   "id": "party-renown",
-  "title": "Party Renown",
+  "title": "[Grainserver] Party Renown",
   "description": "A small window for tracking the party's Renown with each faction (0 to 50). The GM adds factions and changes scores; players can view it.",
   "version": "0.1.0",
   "authors": [{ "name": "Adam" }],
   "compatibility": { "minimum": "13", "verified": "13.351", "maximum": "13" },
   "esmodules": ["scripts/party-renown.mjs"],
   "styles": ["styles/party-renown.css"],
-  "socket": true
+  "socket": true,
+  "url": "https://github.com/graindotpy/foundry-party-renown",
+  "manifest": "https://github.com/graindotpy/foundry-party-renown/releases/latest/download/module.json",
+  "download": "https://github.com/graindotpy/foundry-party-renown/releases/latest/download/party-renown.zip"
 }

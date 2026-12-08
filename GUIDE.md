@@ -1,3 +1,8 @@
+---
+category: Around the table
+audience: GM and players
+---
+
 # Party Renown
 
 A small window that tracks how well the party stands with each faction, on a score from 0 to 50, and lets you show it to your players.

@@ -1,0 +1,17 @@
+.party-renown .window-content { padding: 8px 10px; gap: 6px; }
+.party-renown ul.factions { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.party-renown .faction .head { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; }
+.party-renown .faction .head .name { flex: 1; font-weight: bold; font-size: 1.05em; }
+.party-renown .faction .controls { display: flex; align-items: center; gap: 3px; }
+.party-renown .faction .controls button { width: 26px; height: 26px; line-height: 1; padding: 0; flex: none; }
+.party-renown .faction .controls input.score { width: 46px; text-align: center; }
+.party-renown .bar { position: relative; height: 18px; border-radius: 9px; overflow: hidden;
+  background: rgba(0, 0, 0, 0.45); border: 1px solid rgba(255, 255, 255, 0.25); }
+.party-renown .bar .fill { height: 100%; background: linear-gradient(90deg, #3e6a8e, #7fb2d9); transition: width 0.3s ease; }
+.party-renown .bar .tick { position: absolute; top: 0; bottom: 0; width: 1px; background: rgba(255, 255, 255, 0.35); }
+.party-renown .bar .label { position: absolute; inset: 0; text-align: center; font-size: 12px; line-height: 18px;
+  color: #fff; text-shadow: 0 0 3px #000, 0 0 3px #000; }
+.party-renown .score-text { font-weight: bold; }
+.party-renown .empty { font-style: italic; opacity: 0.8; margin: 4px 0; }
+.party-renown footer { display: flex; gap: 6px; margin-top: 10px; }
+.party-renown footer button { flex: 1; }

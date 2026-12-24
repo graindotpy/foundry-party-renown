@@ -1,11 +1,13 @@
 /**
- * Party Renown (Foundry v13)
+ * Party Renown (Foundry v13 and v14)
  * Tracks the party's Renown with each faction, from 0 to 50, in a small window.
  * - Open it from the "Party Renown" button in the token controls (left toolbar), or type /renown in chat.
  * - The GM can add factions, rename them, change scores and remove them. Players see a read-only view.
  * - "Show to players" pops the window open on every connected player's screen.
  * Data is a single world setting; nothing else in the world is changed.
  */
+import { isRenownCommand } from "./command.mjs";
+
 const MOD = "party-renown";
 const MAX = 50;
 const SOCKET = `module.${MOD}`;
@@ -90,9 +92,12 @@ class RenownTracker extends ApplicationV2 {
     const list = getFactions();
     const f = list.find((x) => x.id === target.dataset.id);
     if (!f) return;
+    // Foundry v14: when the tracker is popped out into its own browser window, ask there and not in the main window.
+    const windowId = this.window?.windowId;
     const ok = await foundry.applications.api.DialogV2.confirm({
       window: { title: "Remove faction" },
       content: `<p>Remove <strong>${esc(f.name)}</strong> (${clamp(f.score)} Renown) from the tracker?</p>`,
+      ...(windowId ? { renderOptions: { window: { windowId } } } : {}),
     });
     if (ok) await saveFactions(list.filter((x) => x.id !== f.id));
   }
@@ -144,7 +149,7 @@ Hooks.on("getSceneControlButtons", (controls) => {
 
 // Typing /renown in chat opens it too.
 Hooks.on("chatMessage", (log, message) => {
-  if (message.trim().toLowerCase() !== "/renown") return;
+  if (!isRenownCommand(message)) return;
   openTracker();
   return false;
 });

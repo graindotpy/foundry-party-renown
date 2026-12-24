@@ -27,7 +27,8 @@ Players can open the window too, but they can only look, not change anything.
 ## Good to know
 
 - The scores are saved in the world and nothing else is changed.
-- It works with any game system.
+- It works with any game system, on Foundry version 13 and version 14.
+- On Foundry version 14 you can pop the window out onto another monitor and keep using it there.
 
 ## Settings
 

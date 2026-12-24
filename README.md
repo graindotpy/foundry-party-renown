@@ -2,7 +2,7 @@
 
 A small window for tracking the party's Renown with each faction, from 0 to 50.
 
-- Foundry VTT v13 (tested on 13.351). Works with any game system.
+- Foundry VTT v13 and v14 (one release serves both). Works with any game system.
 
 ## Use
 
@@ -36,3 +36,6 @@ number, so it always goes up. Bump MAJOR.MINOR in `module.json` by hand when you
 ```
 npm test
 ```
+
+`npm run live` checks the module in a real Foundry (v13 or v14, whichever the test instance runs), as a GM and as a
+player. It uses FoundryKeeper's `fk-live` tool on Adam-PC; see the notes at the top of `tests/live/run-live.mjs`.

@@ -97,7 +97,7 @@ try {
   };
   const login = async (page, user) => {
     await page.goto(`${URL_}/join`);
-    await page.selectOption('select[name="userid"]', { label: user });
+    await page.selectOption('select[name="userid"], select[name="userId"]', { label: user });
     await page.click('button[name="join"]');
     await page.waitForFunction(() => window.game?.ready === true, null, { timeout: 120000 });
   };
